@@ -39,3 +39,10 @@ description: Privacy Policy for Dare Together party and group challenge applicat
 
 ## 6. Age & Maturity Disclosures
 Certain card categories within Dare Together are intended for mature/adult audiences (18+). The app provides category filters and parental gate options.
+
+---
+
+## 7. Contact
+For questions, concerns, or support regarding this privacy policy, contact:
+
+[{{ site.contact_email }}](mailto:{{ site.contact_email }})

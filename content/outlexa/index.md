@@ -12,7 +12,9 @@ description: Privacy Policy for Outlexa – Expense & Budget Tracker. Offline-fi
 ## 1. Overview & Core Philosophy
 **Outlexa** is designed from the ground up with an **offline-first, privacy-by-default** philosophy. We firmly believe that your personal financial transactions, income, and spending habits belong solely to you. 
 
-Outlexa does not sell, rent, monetize, or transmit your financial data to third-party data brokers, ad networks, or marketing services.
+<div class="highlight-box">
+  <strong>Offline-First Guarantee:</strong> Outlexa does not sell, rent, monetize, or transmit your financial data to third-party data brokers, ad networks, or external servers. Everything is processed directly on your device.
+</div>
 
 ---
 
@@ -79,3 +81,10 @@ Outlexa is not directed at children under the age of 13, and we do not knowingly
 
 ## 8. Changes to This Privacy Policy
 We may update our Privacy Policy from time to time to reflect product enhancements or regulatory requirements. Any updates will be published immediately on this page with an updated effective date.
+
+---
+
+## 9. Contact
+For questions, concerns, or support regarding this privacy policy, contact:
+
+[{{ site.contact_email }}](mailto:{{ site.contact_email }})

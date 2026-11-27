@@ -45,3 +45,10 @@ description: Privacy Policy for Game of Cards mobile application developed by Sy
 
 ## 7. Children's Privacy & COPPA
 Game of Cards is designed for general audiences. We do not knowingly collect personal identifiable information from children under 13.
+
+---
+
+## 8. Contact
+For questions, concerns, or support regarding this privacy policy, contact:
+
+[{{ site.contact_email }}](mailto:{{ site.contact_email }})
