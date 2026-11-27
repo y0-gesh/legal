@@ -47,16 +47,16 @@ function getSharedBoilerplate(): { [key: string]: string } {
 function preprocessMarkdown(rawContent: string): string {
   let processed = rawContent;
 
-  // Replace variable placeholders
-  processed = processed.replace(/{{\s*site\.developer_name\s*}}/g, SITE_CONFIG.developerName);
-  processed = processed.replace(/{{\s*site\.contact_email\s*}}/g, SITE_CONFIG.contactEmail);
-  processed = processed.replace(/{{\s*site\.effective_jurisdiction\s*}}/g, SITE_CONFIG.jurisdiction);
-
-  // Inlined boilerplate tags (e.g. {% include security_boilerplate.html %})
+  // Inline boilerplate tags first so their variables are also interpolated
   const shared = getSharedBoilerplate();
   processed = processed.replace(/{%\s*include\s+security_boilerplate\.html\s*%}/g, shared['security_boilerplate'] || '');
   processed = processed.replace(/{%\s*include\s+data_deletion_boilerplate\.html\s*%}/g, shared['data_deletion_boilerplate'] || '');
   processed = processed.replace(/{%\s*include\s+developer_info\.html\s*%}/g, shared['developer_info'] || '');
+
+  // Replace variable placeholders across both main content and inlined boilerplate
+  processed = processed.replace(/{{\s*site\.developer_name\s*}}/g, SITE_CONFIG.developerName);
+  processed = processed.replace(/{{\s*site\.contact_email\s*}}/g, SITE_CONFIG.contactEmail);
+  processed = processed.replace(/{{\s*site\.effective_jurisdiction\s*}}/g, SITE_CONFIG.jurisdiction);
 
   return processed;
 }
