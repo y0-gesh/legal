@@ -1,129 +1,120 @@
-# Synthex Apps – Central Legal & Privacy Policies Hub
+# Synthex Apps – Central Legal & Privacy Hub (Next.js + TypeScript)
 
-Centralized legal repository hosting privacy policies, terms of service, and user data deletion disclosures for mobile applications developed by **Synthex Apps**.
+A centralized repository hosting official privacy policies, terms of service, and user data deletion disclosures for mobile applications developed by **Synthex Apps**.
 
-Hosted with permanent static hosting on **GitHub Pages**.
+Built with **Next.js (App Router)**, **TypeScript**, and **gray-matter** for rendering Markdown content into static, high-performance HTML pages for **GitHub Pages** (or any static host).
 
 ---
 
-## 🌐 Live URL Structure
+## 🌐 Clean, Predictable URLs
 
-When deployed to GitHub Pages (or on a custom domain), each app has clean, predictable, and compliant URLs for Google Play Console and Apple App Store submissions:
+Every application has clean, search-engine-friendly URLs ready for Google Play Console and Apple App Store submissions:
 
 | Application | Privacy Policy URL | Terms of Service URL | Data Deletion URL |
 | :--- | :--- | :--- | :--- |
-| **Portal Hub** | `/` | — | — |
+| **Legal Portal Hub** | `/` | — | — |
 | **Outlexa** | `/outlexa/` | `/outlexa/terms/` | `/outlexa/data-deletion/` |
 | **Game of Cards** | `/game-of-cards/` | `/game-of-cards/terms/` | `/game-of-cards/data-deletion/` |
 | **Dare Together** | `/dare-together/` | `/dare-together/terms/` | `/dare-together/data-deletion/` |
 
-> If your GitHub Pages URL is `https://username.github.io/Privacy_Policies/`, the Outlexa policy will be available at:  
-> `https://username.github.io/Privacy_Policies/outlexa/`
-
 ---
 
-## ⚡ Key Architectural Advantages
+## 🛠️ Architecture & Tech Stack
 
-1. **One Central Place to Maintain (Single Source of Truth):**
-   - Developer contact info, support email, company name, and jurisdiction are maintained in [`_config.yml`](file:///Users/yogesh/Development/Established/Privacy_Policies/_config.yml).
-   - Standard security practices and GDPR/Google Play deletion disclosures are written once in [`_includes/`](file:///Users/yogesh/Development/Established/Privacy_Policies/_includes/).
-   - Any update automatically cascades across all policies simultaneously.
-
-2. **Clean & Predictable URLs for App Store Review:**
-   - Powered by Jekyll's `permalink: pretty` and folder structure (`/outlexa/`, `/game-of-cards/`, `/dare-together/`).
-   - App stores require public, non-editable URLs for both Privacy Policy and Account/Data Deletion.
-
-3. **Permanent, Free, Fast Static Hosting:**
-   - Deploys automatically on push via GitHub Pages and GitHub Actions.
-   - 100% uptime with no servers, subscriptions, or database dependencies.
-
-4. **Print & PDF Ready:**
-   - Every policy page includes a print stylesheet and a one-click **"Print / Save as PDF"** button for compliance archiving and legal reviews.
-
----
-
-## 🚀 How to Enable GitHub Pages (One-Time Setup)
-
-1. Push this repository to GitHub:
-   ```bash
-   git add .
-   git commit -m "Initialize Synthex Apps legal & privacy portal"
-   git branch -M main
-   git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/<REPO_NAME>.git
-   git push -u origin main
-   ```
-2. In your GitHub repository:
-   - Navigate to **Settings > Pages**.
-   - Under **Build and deployment > Source**, select:
-     - **GitHub Actions** (recommended — uses the included automated workflow in `.github/workflows/deploy.yml`), OR
-     - **Deploy from a branch** (`main` / root).
-3. (Optional) If you are using a project repository (e.g. `https://username.github.io/Privacy_Policies/`), check `_config.yml` and set `baseurl`:
-   ```yaml
-   baseurl: "/Privacy_Policies"
-   ```
-   *(If you use a custom domain or user page `username.github.io`, leave `baseurl: ""` empty).*
+- **Framework:** Next.js 15 (App Router with Static Site Generation `output: 'export'`)
+- **Language:** TypeScript
+- **Markdown & Front-Matter:**
+  - `gray-matter`: Parses YAML front matter (title, package name, effective date, doc type).
+  - `remark` + `remark-html` + `remark-gfm`: Renders GitHub Flavored Markdown (including tables, links, and formatting) to clean HTML.
+- **Styling:** CSS Variables with Dark & Light theme responsiveness, mobile optimization, and dedicated `@media print` styling (with a one-click **Print / Save as PDF** button).
+- **Deployment:** GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
 
 ---
 
 ## 📁 Repository Directory Structure
 
 ```
-├── _config.yml                    # Global site & developer settings (Synthex Apps, emails)
-├── _includes/
-│   ├── head.html                  # HTML head, typography, SEO metadata
-│   ├── header.html                # Sticky navigation header
-│   ├── footer.html                # Shared footer with quick links & copyright
-│   ├── developer_info.html        # Centralized contact and publisher info
-│   ├── security_boilerplate.html  # Shared data protection and security standards
-│   └── data_deletion_boilerplate.html # Shared user rights and deletion procedures
-├── _layouts/
-│   ├── default.html               # Base layout
-│   └── policy.html                # Policy document layout with metadata header & tabs
-├── assets/
-│   └── css/
-│       └── style.css              # Modern, responsive, dark/light ready CSS
-├── index.html                     # Portal homepage listing all Synthex Apps
-├── outlexa/
-│   ├── index.md                   # Outlexa Privacy Policy (URL: /outlexa/)
-│   ├── terms.md                   # Outlexa Terms of Service (URL: /outlexa/terms/)
-│   └── data-deletion.md           # Outlexa Data Deletion Guide (URL: /outlexa/data-deletion/)
-├── game-of-cards/
-│   ├── index.md                   # Game of Cards Privacy Policy (URL: /game-of-cards/)
-│   ├── terms.md                   # Game of Cards Terms (URL: /game-of-cards/terms/)
-│   └── data-deletion.md           # Game of Cards Data Deletion (URL: /game-of-cards/data-deletion/)
-├── dare-together/
-│   ├── index.md                   # Dare Together Privacy Policy (URL: /dare-together/)
-│   ├── terms.md                   # Dare Together Terms (URL: /dare-together/terms/)
-│   └── data-deletion.md           # Dare Together Data Deletion (URL: /dare-together/data-deletion/)
-└── .github/workflows/
-    └── deploy.yml                 # Automated GitHub Pages CI/CD workflow
+├── content/                           # Plain Markdown content files
+│   ├── shared/                        # Shared boilerplate (security, data deletion, contact info)
+│   │   ├── security_boilerplate.md
+│   │   ├── data_deletion_boilerplate.md
+│   │   └── developer_info.md
+│   ├── outlexa/
+│   │   ├── index.md                   # Outlexa Privacy Policy (URL: /outlexa/)
+│   │   ├── terms.md                   # Outlexa Terms (URL: /outlexa/terms/)
+│   │   └── data-deletion.md           # Outlexa Deletion Guide (URL: /outlexa/data-deletion/)
+│   ├── game-of-cards/
+│   │   ├── index.md                   # Game of Cards Privacy Policy
+│   │   ├── terms.md                   # Game of Cards Terms
+│   │   └── data-deletion.md           # Game of Cards Data Deletion
+│   └── dare-together/
+│       ├── index.md                   # Dare Together Privacy Policy
+│       ├── terms.md                   # Dare Together Terms
+│       └── data-deletion.md           # Dare Together Data Deletion
+├── app/
+│   ├── globals.css                    # Modern responsive design & print stylesheet
+│   ├── layout.tsx                     # Global HTML layout with Header and Footer
+│   ├── page.tsx                       # Legal Portal Hub listing all apps
+│   ├── [app]/
+│   │   └── page.tsx                   # Dynamic route for /[app]/ (Privacy Policy)
+│   └── [app]/[doc]/
+│       └── page.tsx                   # Dynamic route for /[app]/[doc]/ (Terms, Deletion, etc.)
+├── components/
+│   ├── Header.tsx                     # Sticky navbar with app dropdown
+│   ├── Footer.tsx                     # Centralized footer with legal copyright
+│   ├── PolicyHeader.tsx               # App metadata card & tab navigation
+│   └── PrintButton.tsx                # Client component for printing/PDF
+├── lib/
+│   ├── config.ts                      # Central Single Source of Truth for Synthex Apps
+│   └── markdown.ts                    # gray-matter & remark markdown processing pipeline
+├── .github/workflows/
+│   └── deploy.yml                     # Automated Next.js static build & GitHub Pages deployment
+├── next.config.mjs                    # Next.js export & basePath config
+└── tsconfig.json
 ```
+
+---
+
+## ⚙️ Central Single Source of Truth (`lib/config.ts`)
+
+Update shared developer contact info, publisher name, or list of apps in [`lib/config.ts`](file:///Users/yogesh/Development/Established/Privacy_Policies/lib/config.ts):
+
+```typescript
+export const SITE_CONFIG = {
+  developerName: 'Synthex Apps',
+  contactEmail: 'yogeshtandan.dev@gmail.com',
+  githubUsername: 'yogeshtandan',
+  jurisdiction: 'India',
+  apps: [ ... ],
+};
+```
+
+Any changes here automatically update all headers, footers, metadata cards, and inlined markdown placeholders across the entire website.
 
 ---
 
 ## ➕ How to Add a New App (Under 1 Minute)
 
-When you're ready to launch a new app (e.g., `focus-flow`):
+When releasing a new app (e.g. `pomodoro-timer`):
 
-1. **Create the app folder:**
+1. **Create the content folder:**
    ```bash
-   mkdir focus-flow
+   mkdir content/pomodoro-timer
    ```
 
-2. **Add `focus-flow/index.md`:**
+2. **Add `content/pomodoro-timer/index.md`:**
    ```markdown
    ---
-   layout: policy
-   title: Privacy Policy for Focus Flow
-   app_name: Focus Flow – Pomodoro & Habit Tracker
-   app_slug: focus-flow
-   package_name: com.synthexapps.focusflow
+   title: Privacy Policy for Pomodoro Timer
+   app_name: Pomodoro Timer
+   app_slug: pomodoro-timer
+   package_name: com.synthexapps.pomodoro
    doc_type: Privacy Policy
    effective_date: December 1, 2026
    ---
 
    ## 1. Overview
-   [Add app-specific permissions or details here...]
+   [Add app-specific permissions or details...]
 
    ## 2. Security Practices
    {% include security_boilerplate.html %}
@@ -132,21 +123,38 @@ When you're ready to launch a new app (e.g., `focus-flow`):
    {% include data_deletion_boilerplate.html %}
    ```
 
-3. **Add the app card in `index.html`** so it appears on the main portal directory.
+3. **Add the app to `SITE_CONFIG.apps` in [`lib/config.ts`](file:///Users/yogesh/Development/Established/Privacy_Policies/lib/config.ts)** so it displays in the navigation bar and home page.
 
-4. **Commit and push:**
-   ```bash
-   git add . && git commit -m "Add Focus Flow policies" && git push
-   ```
-   GitHub Pages builds and publishes `https://<domain>/focus-flow/` automatically!
+4. **Add any optional extra pages** like `content/pomodoro-timer/terms.md` or `content/pomodoro-timer/data-deletion.md`. Next.js automatically generates the static pages at build time.
 
 ---
 
-## 🛠️ Updating Shared Boilerplate
+## 🚀 Local Development & Static Export
 
-Need to change your support email, developer name, or update standard data security disclaimers?
-- **Update developer contact / name:** Edit [`_config.yml`](file:///Users/yogesh/Development/Established/Privacy_Policies/_config.yml).
-- **Update security standards:** Edit [`_includes/security_boilerplate.html`](file:///Users/yogesh/Development/Established/Privacy_Policies/_includes/security_boilerplate.html).
-- **Update account deletion policy:** Edit [`_includes/data_deletion_boilerplate.html`](file:///Users/yogesh/Development/Established/Privacy_Policies/_includes/data_deletion_boilerplate.html).
+- **Start local development server:**
+  ```bash
+  npm run dev
+  ```
+  Visit [http://localhost:3000](http://localhost:3000)
 
-All app policies immediately inherit the update across the entire portal.
+- **Test Static Export Build:**
+  ```bash
+  npm run build
+  ```
+  Generates production-ready static HTML files inside the `out/` directory.
+
+---
+
+## 🚢 GitHub Pages Deployment
+
+1. Push your changes to GitHub:
+   ```bash
+   git add .
+   git commit -m "Convert legal portal to Next.js (TypeScript) + gray-matter"
+   git push origin main
+   ```
+
+2. In your GitHub repository:
+   - Go to **Settings > Pages**.
+   - Under **Build and deployment > Source**, choose **GitHub Actions**.
+   - The workflow in `.github/workflows/deploy.yml` will automatically build the static export and deploy it live to GitHub Pages.
