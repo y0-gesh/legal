@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '@/lib/config';
 
 export default function HomePage() {
   const currentYear = new Date().getFullYear();
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
   return (
     <div className="container">
@@ -19,8 +20,19 @@ export default function HomePage() {
       <main className="markdown-body">
         {SITE_CONFIG.apps.map((app) => (
           <section key={app.slug} style={{ marginBottom: '1.75rem' }}>
-            <h2>
-              {app.icon} {app.name}
+            <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              {app.iconUrl ? (
+                <img
+                  src={`${basePath}${app.iconUrl}`}
+                  alt={`${app.name} Logo`}
+                  width={28}
+                  height={28}
+                  style={{ borderRadius: '6px', objectFit: 'cover' }}
+                />
+              ) : (
+                <span>{app.icon}</span>
+              )}
+              <span>{app.name}</span>
             </h2>
             <ul>
               <li>

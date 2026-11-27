@@ -11,12 +11,23 @@ export default function PolicyDocument({ doc }: PolicyDocumentProps) {
   const effectiveDate = doc.meta.effective_date || appConfig?.effectiveDate;
   const docTitle = doc.meta.doc_type || doc.meta.title;
   const currentYear = new Date().getFullYear();
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
   return (
     <div className="container">
       <header>
         <div className="brand">
-          {appConfig?.icon && <span className="brand-icon">{appConfig.icon}</span>}
+          {appConfig?.iconUrl ? (
+            <img
+              src={`${basePath}${appConfig.iconUrl}`}
+              alt={`${appName} Logo`}
+              className="brand-logo"
+              width={40}
+              height={40}
+            />
+          ) : appConfig?.icon ? (
+            <span className="brand-icon">{appConfig.icon}</span>
+          ) : null}
           <span className="brand-name">{appName}</span>
         </div>
         <h1>{docTitle}</h1>
