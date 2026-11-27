@@ -1,4 +1,4 @@
-name: Deploy Next.js Legal & Privacy Hub to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
