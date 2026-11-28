@@ -36,7 +36,7 @@ export default function HomePage() {
             </h2>
             <ul>
               <li>
-                <Link href={`/${app.slug}/`}>Privacy Policy</Link>
+                <Link href={app.privacyUrl || `/${app.slug}/`}>Privacy Policy</Link>
               </li>
               <li>
                 <Link href={`/${app.slug}/terms/`}>Terms of Service</Link>

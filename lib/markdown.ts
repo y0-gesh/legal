@@ -101,6 +101,12 @@ export function getAllAppSlugs(): string[] {
     .map((entry) => entry.name);
 }
 
+export function getAppIndexSlugs(): string[] {
+  return getAllAppSlugs().filter((slug) =>
+    fs.existsSync(path.join(contentDirectory, slug, 'index.md'))
+  );
+}
+
 export function getAllDocPaths(): { app: string; doc: string }[] {
   const appSlugs = getAllAppSlugs();
   const paths: { app: string; doc: string }[] = [];

@@ -3,6 +3,7 @@ export interface AppInfo {
   name: string;
   icon: string;
   iconUrl?: string;
+  privacyUrl?: string;
   packageName: string;
   description: string;
   effectiveDate: string;
@@ -32,6 +33,7 @@ export const SITE_CONFIG: SiteConfig = {
       name: 'Outlexa',
       icon: '💰',
       iconUrl: '/images/outlexa-icon.jpg',
+      privacyUrl: '/outlexa/privacy-policy/',
       packageName: 'com.outlexa.app',
       description:
         'Offline-first personal expense tracker, voice logging with on-device Whisper AI, OCR receipt scanner, and automated bank SMS debit detection.',

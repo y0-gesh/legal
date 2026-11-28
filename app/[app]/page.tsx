@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getPolicyDoc, getAllAppSlugs } from '@/lib/markdown';
+import { getPolicyDoc, getAppIndexSlugs } from '@/lib/markdown';
 import PolicyDocument from '@/components/PolicyDocument';
 
 interface PageProps {
@@ -10,7 +10,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const appSlugs = getAllAppSlugs();
+  const appSlugs = getAppIndexSlugs();
   return appSlugs.map((slug) => ({
     app: slug,
   }));
