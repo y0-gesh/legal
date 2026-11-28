@@ -68,7 +68,7 @@ Outlexa, developed and published by **{{ site.developer_name }}**, is designed w
 
 ## 5. Data Retention & Deletion
 Because your data is stored locally on your device, you have complete control over it:
-- You can export your data at any time via **Settings > Data Backup**.
+- You can export your data at any time via **Settings > Export App Data (Backup)**.
 - You can delete all transactions and reset the database at any time via **Settings > Delete All Data**.
 - Uninstalling the application removes all local data permanently.
 

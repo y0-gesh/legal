@@ -19,8 +19,8 @@ At **{{ site.developer_name }}**, we believe in complete user autonomy over pers
 To immediately wipe all expenses, budgets, categories, and payment logs within the app:
 1. Open the **Outlexa** app on your device.
 2. Tap on the **Settings** icon (bottom tab navigation or top right gear).
-3. Scroll down to the **Data & Storage** section.
-4. Tap **"Delete All Data & Reset Database"**.
+3. Scroll down to the **Data** section.
+4. Tap **"Delete all data"**.
 5. Confirm the action when prompted. 
 6. All local SQLite and cache tables are permanently deleted.
 
